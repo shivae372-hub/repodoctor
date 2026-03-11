@@ -1,0 +1,33 @@
+{
+  "name": "repodoctor",
+  "version": "1.0.0",
+  "description": "A lightweight repository health analysis tool that scans local folders and generates health reports",
+  "main": "server.js",
+  "bin": {
+    "repodoctor": "./cli/cliRunner.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "cli": "node cli/cliRunner.js",
+    "scan": "node cli/cliRunner.js",
+    "dev": "node server.js",
+    "test": "node tests/testFileScanner.js && node tests/testLargeFile.js && node tests/testLicense.js && node tests/testHealthScore.js"
+  },
+  "keywords": [
+    "repository",
+    "health",
+    "analysis",
+    "cli",
+    "web",
+    "scanner"
+  ],
+  "author": "RepoDoctor",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.13.6",
+    "express": "^5.2.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

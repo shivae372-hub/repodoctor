@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RepoDoctor - Repository Health Analysis</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🏥 RepoDoctor</h1>
+            <p>Repository Health Analysis Tool</p>
+        </header>
+
+        <main class="main">
+            <section class="input-section">
+                <h2>Analyze Your Repository</h2>
+                <form id="scanForm" class="scan-form">
+                    <div class="input-group">
+                        <label for="repoPath">Repository Path or GitHub URL</label>
+                        <input 
+                            type="text" 
+                            id="repoPath" 
+                            name="repoPath" 
+                            placeholder="Enter local folder path or GitHub repository URL"
+                            required
+                        >
+                    </div>
+                    <button type="submit" class="scan-btn" id="scanBtn">
+                        <span class="btn-text">Scan Repository</span>
+                        <span class="btn-loading" style="display: none;">Scanning...</span>
+                    </button>
+                </form>
+            </section>
+
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2>Analysis Results</h2>
+                
+                <div class="score-card" id="scoreCard">
+                    <div class="score-display">
+                        <span class="score-value" id="scoreValue">--</span>
+                        <span class="score-grade" id="scoreGrade">--</span>
+                    </div>
+                    <div class="score-label">Repository Health Score</div>
+                </div>
+
+                <div class="results-tabs">
+                    <button class="tab-btn active" data-tab="issues">Issues Found</button>
+                    <button class="tab-btn" data-tab="passed">Checks Passed</button>
+                    <button class="tab-btn" data-tab="suggestions">Suggestions</button>
+                </div>
+
+                <div class="tab-content">
+                    <div class="tab-pane active" id="issues-tab">
+                        <h3>Issues That Need Attention</h3>
+                        <div class="issues-list" id="issuesList"></div>
+                    </div>
+
+                    <div class="tab-pane" id="passed-tab">
+                        <h3>Checks That Passed</h3>
+                        <div class="passed-list" id="passedList"></div>
+                    </div>
+
+                    <div class="tab-pane" id="suggestions-tab">
+                        <h3>Improvement Suggestions</h3>
+                        <div class="suggestions-list" id="suggestionsList"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="error-section" id="errorSection" style="display: none;">
+                <h2>Analysis Error</h2>
+                <div class="error-message" id="errorMessage"></div>
+                <button class="retry-btn" id="retryBtn">Try Again</button>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>RepoDoctor - Keep your repositories healthy</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
