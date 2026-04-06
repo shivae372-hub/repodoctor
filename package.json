@@ -11,7 +11,7 @@
     "cli": "node cli/cliRunner.js",
     "scan": "node cli/cliRunner.js",
     "dev": "node server.js",
-    "test": "node tests/testFileScanner.js && node tests/testLargeFile.js && node tests/testLicense.js && node tests/testHealthScore.js"
+    "test": "node tests/testFileScanner.js && node tests/testLargeFile.js && node tests/testLicense.js && node tests/testHealthScore.js && node tests/testGitignore.js"
   },
   "keywords": [
     "repository",

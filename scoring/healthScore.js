@@ -23,13 +23,15 @@ function calculateHealthScore(analyzerResults) {
   // Start with perfect score
   let score = 100;
   
-  // Define penalties for each issue type
+  // Define penalty points deducted per failed check.
+  // Issue keys must match the `issue` field returned by each analyzer.
   const penalties = {
     'large-files': 10,
     'missing-license': 15,
     'missing-tests': 10,
     'readme-sections': 5,
-    'committed-node-modules': 20
+    'node-modules-committed': 20,
+    'missing-gitignore': 10
   };
   
   // Apply penalties for failed analyzers

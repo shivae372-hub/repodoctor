@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test:*)",
+      "Bash(node /c/Users/shiva/repodoctor/cli/cliRunner.js scan /c/Users/shiva/repodoctor)",
+      "Bash(node /c/Users/shiva/repodoctor/cli/cliRunner.js scan https://github.com/shivae372-hub/patchgate)"
+    ]
+  }
+}

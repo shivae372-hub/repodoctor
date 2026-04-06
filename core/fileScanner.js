@@ -36,8 +36,9 @@ function scanFolder(folderPath) {
         const entryPath = path.join(currentPath, entry.name);
         const relativePath = path.relative(resolvedPath, entryPath);
         
-        // Skip .git folder and its contents
-        if (entry.name === '.git' || relativePath.startsWith('.git' + path.sep)) {
+        // Skip .git and node_modules — these are never part of the repo's
+        // own source and would cause false positives in every analyzer.
+        if (entry.name === '.git' || entry.name === 'node_modules') {
           continue;
         }
         

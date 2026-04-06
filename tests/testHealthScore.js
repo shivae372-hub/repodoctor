@@ -56,7 +56,7 @@ test('calculateHealthScore maintains perfect score with all passed analyzers', (
     { issue: 'missing-license', severity: 'info', passed: true, findings: [], suggestion: 'License found' },
     { issue: 'missing-tests', severity: 'info', passed: true, findings: [], suggestion: 'Tests found' },
     { issue: 'readme-sections', severity: 'info', passed: true, findings: [], suggestion: 'README complete' },
-    { issue: 'committed-node-modules', severity: 'info', passed: true, findings: [], suggestion: 'No node_modules' }
+    { issue: 'node-modules-committed', severity: 'info', passed: true, findings: [], suggestion: 'No node_modules' }
   ];
   
   const result = calculateHealthScore(analyzerResults);
@@ -121,7 +121,7 @@ test('calculateHealthScore applies README sections penalty', () => {
 
 test('calculateHealthScore applies committed node_modules penalty', () => {
   const analyzerResults = [
-    { issue: 'committed-node-modules', severity: 'error', passed: false, findings: [{ path: 'node_modules', detail: 'Committed node_modules detected' }], suggestion: 'Remove node_modules' }
+    { issue: 'node-modules-committed', severity: 'error', passed: false, findings: [{ path: 'node_modules', detail: 'Committed node_modules detected' }], suggestion: 'Remove node_modules' }
   ];
   
   const result = calculateHealthScore(analyzerResults);
@@ -153,7 +153,7 @@ test('calculateHealthScore applies all penalties', () => {
     { issue: 'missing-license', severity: 'warning', passed: false, findings: [{ path: 'LICENSE', detail: 'No license file found' }], suggestion: 'Add LICENSE' },
     { issue: 'missing-tests', severity: 'warning', passed: false, findings: [{ path: 'tests', detail: 'No tests folder' }], suggestion: 'Create tests' },
     { issue: 'readme-sections', severity: 'warning', passed: false, findings: [{ path: 'README.md', detail: 'Missing sections' }], suggestion: 'Add README sections' },
-    { issue: 'committed-node-modules', severity: 'error', passed: false, findings: [{ path: 'node_modules', detail: 'Committed node_modules' }], suggestion: 'Remove node_modules' }
+    { issue: 'node-modules-committed', severity: 'error', passed: false, findings: [{ path: 'node_modules', detail: 'Committed node_modules' }], suggestion: 'Remove node_modules' }
   ];
   
   const result = calculateHealthScore(analyzerResults);
@@ -171,7 +171,7 @@ test('calculateHealthScore prevents negative score', () => {
     { issue: 'missing-license', severity: 'warning', passed: false, findings: [{ path: 'LICENSE', detail: 'No license' }], suggestion: 'Add LICENSE' },
     { issue: 'missing-tests', severity: 'warning', passed: false, findings: [{ path: 'tests', detail: 'No tests' }], suggestion: 'Create tests' },
     { issue: 'readme-sections', severity: 'warning', passed: false, findings: [{ path: 'README.md', detail: 'Missing sections' }], suggestion: 'Add README sections' },
-    { issue: 'committed-node-modules', severity: 'error', passed: false, findings: [{ path: 'node_modules', detail: 'Committed' }], suggestion: 'Remove node_modules' }
+    { issue: 'node-modules-committed', severity: 'error', passed: false, findings: [{ path: 'node_modules', detail: 'Committed' }], suggestion: 'Remove node_modules' }
   ];
   
   const result = calculateHealthScore(analyzerResults);
@@ -215,7 +215,7 @@ test('calculateHealthScore returns correct grades for all ranges', () => {
     { issue: 'missing-license', severity: 'warning', passed: false, findings: [], suggestion: 'Add LICENSE' },
     { issue: 'missing-tests', severity: 'warning', passed: false, findings: [], suggestion: 'Create tests' },
     { issue: 'readme-sections', severity: 'warning', passed: false, findings: [], suggestion: 'Fix README' },
-    { issue: 'committed-node-modules', severity: 'error', passed: false, findings: [], suggestion: 'Remove node_modules' }
+    { issue: 'node-modules-committed', severity: 'error', passed: false, findings: [], suggestion: 'Remove node_modules' }
   ]);
   assert(result.grade === 'D', '40 should be D grade');
 });

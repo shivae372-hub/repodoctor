@@ -4,56 +4,15 @@
  */
 
 const { scanFolder } = require('../core/fileScanner');
-const axios = require('axios');
+const { parseGitHubUrl, downloadGitHubRepo } = require('../utils/githubUtils');
 const { analyzeLargeFiles } = require('../analyzers/largeFileAnalyzer');
 const { analyzeLicense } = require('../analyzers/licenseAnalyzer');
 const { analyzeTests } = require('../analyzers/testsAnalyzer');
 const { analyzeReadme } = require('../analyzers/readmeAnalyzer');
 const { analyzeNodeModules } = require('../analyzers/nodeModulesAnalyzer');
+const { analyzeGitignore } = require('../analyzers/gitignoreAnalyzer');
 const { calculateHealthScore } = require('../scoring/healthScore');
 const { formatReport } = require('../report/reportFormatter');
-
-/**
- * Download repository contents from GitHub API using recursive tree endpoint
- * @param {string} owner - Repository owner
- * @param {string} repo - Repository name
- * @returns {Promise<Object>} - { rootPath, files } format per ARCHITECTURE.md
- */
-async function downloadGitHubRepo(owner, repo) {
-  const apiUrl = `https://api.github.com/repos/${owner}/${repo}/git/trees/HEAD?recursive=1`;
-  const response = await axios.get(apiUrl, {
-    headers: { 'Accept': 'application/vnd.github.v3+json' }
-  });
-  
-  // Filter for blobs only and map to required format
-  const files = response.data.tree
-    .filter(item => item.type === 'blob')
-    .map(item => ({
-      path: item.path,
-      size: item.size || 0
-    }));
-  
-  return {
-    rootPath: `https://github.com/${owner}/${repo}`,
-    files: files.sort((a, b) => a.path.localeCompare(b.path)),
-    isGithub: true,
-    owner,
-    repo
-  };
-}
-
-/**
- * Parse GitHub URL to extract owner and repo
- * @param {string} url - GitHub URL
- * @returns {Object|null} - { owner, repo } or null if not a valid GitHub URL
- */
-function parseGitHubUrl(url) {
-  const match = url.match(/^https:\/\/github\.com\/([^\/]+)\/([^\/]+)\/?$/);
-  if (match) {
-    return { owner: match[1], repo: match[2].replace(/\.git$/, '') };
-  }
-  return null;
-}
 
 /**
  * Handle POST /api/scan requests
@@ -89,13 +48,14 @@ async function scanRepository(req, res) {
       scanResult = scanFolder(path);
     }
     
-    // Step 2: Run all analyzers
+    // Step 2: Run all analyzers (analyzeReadme is async — it may fetch from GitHub)
     const analyzerResults = [
       analyzeLargeFiles(scanResult),
       analyzeLicense(scanResult),
       analyzeTests(scanResult),
       await analyzeReadme(scanResult),
-      analyzeNodeModules(scanResult)
+      analyzeNodeModules(scanResult),
+      analyzeGitignore(scanResult)
     ];
     
     // Step 3: Calculate health score

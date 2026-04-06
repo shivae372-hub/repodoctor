@@ -39,9 +39,12 @@ function fetchGitHubReadme(owner, repo) {
 async function analyzeReadme(scanResult) {
   const { rootPath, files, isGithub, owner, repo } = scanResult;
   
-  // Find README files (case-insensitive)
+  // Find README files at the repo root only (no directory separator in path).
+  // Ignoring READMEs inside subdirectories prevents picking up docs from
+  // third-party packages or nested projects.
   const readmeFiles = files.filter(file => {
-    const fileName = path.basename(file.path).toLowerCase();
+    if (file.path.includes('/')) return false; // must be at root
+    const fileName = file.path.toLowerCase();
     return fileName.startsWith('readme') && (fileName.endsWith('.md') || fileName.indexOf('.') === -1);
   });
   
